@@ -76,7 +76,7 @@ function App() {
               <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
             </svg>
           </span>
-          <h1 className="app-title">Catatan Keuangan Mandiri</h1>
+          <h1>Catatan Keuangan Praktikum Web</h1>
         </div>
         <p className="app-subtitle">
           Catat dan kelola transaksi keuangan Anda
