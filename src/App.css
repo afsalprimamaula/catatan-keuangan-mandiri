@@ -1,0 +1,556 @@
+/* =========================================================
+   Catatan Keuangan Mandiri — Slate-Emerald Design System
+   Pure CSS, responsive for desktop & mobile viewports
+   ========================================================= */
+
+:root {
+  --slate-950: #020617;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+
+  --emerald-950: #022c22;
+  --emerald-900: #064e3b;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-500: #10b981;
+  --emerald-100: #d1fae5;
+  --emerald-50: #ecfdf5;
+
+  --rose-700: #be123c;
+  --rose-600: #e11d48;
+  --rose-100: #ffe4e6;
+  --rose-50: #fff1f2;
+
+  --surface: #ffffff;
+  --radius-card: 14px;
+  --radius-input: 10px;
+  --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06),
+    0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-header: 0 12px 30px -10px rgba(2, 6, 23, 0.35);
+  --focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--slate-100);
+  color: var(--slate-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header gelap dengan gradien halus slate-emerald */
+.app-header {
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 58%, var(--emerald-900) 100%);
+  color: #ffffff;
+  padding: 2rem 1.25rem 3.25rem;
+  box-shadow: var(--shadow-header);
+  position: relative;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.app-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--slate-300);
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #a7f3d0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--emerald-500);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+/* Main container */
+.app-main {
+  width: 100%;
+  max-width: 960px;
+  margin: -1.85rem auto 2.5rem;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+/* Kartu putih border-radius 14px dan soft shadow */
+.card {
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  padding: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-caption {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--slate-500);
+}
+
+/* Form Layout */
+.form-transaksi {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.char-counter {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--slate-500);
+}
+
+.char-counter.limit {
+  color: var(--rose-600);
+  font-weight: 600;
+}
+
+/* Input rapi dengan focus ring */
+.form-control {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+  color: var(--slate-900);
+  background-color: var(--slate-50);
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-input);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.form-control::placeholder {
+  color: var(--slate-400);
+}
+
+.form-control:hover {
+  border-color: var(--slate-400);
+}
+
+.form-control:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--emerald-500);
+  box-shadow: var(--focus-ring);
+}
+
+.input-prefix-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-prefix {
+  position: absolute;
+  left: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--slate-500);
+  pointer-events: none;
+}
+
+.form-control.has-prefix {
+  padding-left: 2.55rem;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: var(--rose-600);
+  font-weight: 500;
+}
+
+/* Segmented Type Selector */
+.tipe-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.tipe-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--slate-200);
+  background-color: var(--slate-50);
+  color: var(--slate-600);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tipe-option:hover {
+  border-color: var(--slate-300);
+  background-color: #ffffff;
+}
+
+.tipe-option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.tipe-option.active-pemasukan {
+  background-color: var(--emerald-50);
+  border-color: var(--emerald-500);
+  color: var(--emerald-700);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.14);
+}
+
+.tipe-option.active-pengeluaran {
+  background-color: var(--rose-50);
+  border-color: var(--rose-600);
+  color: var(--rose-700);
+  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.12);
+}
+
+/* Submit Actions */
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.form-feedback {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--emerald-700);
+  background-color: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+}
+
+.btn-primary {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-input);
+  background: linear-gradient(135deg, var(--emerald-600), var(--emerald-700));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.32);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-primary:disabled {
+  background: var(--slate-300);
+  color: var(--slate-500);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Badge hijau / merah lembut */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-pemasukan {
+  background-color: var(--emerald-50);
+  color: var(--emerald-700);
+  border: 1px solid var(--emerald-100);
+}
+
+.badge-pengeluaran {
+  background-color: var(--rose-50);
+  color: var(--rose-700);
+  border: 1px solid var(--rose-100);
+}
+
+.badge-neutral {
+  background-color: var(--slate-100);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+}
+
+/* Tombol filter pill (disiapkan untuk konsistensi sistem desain) */
+.filter-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--slate-200);
+  background-color: var(--slate-50);
+  color: var(--slate-600);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--slate-300);
+  background-color: #ffffff;
+}
+
+.filter-pill.active {
+  background-color: var(--slate-900);
+  border-color: var(--slate-900);
+  color: #ffffff;
+}
+
+/* Kartu Status Penyimpanan Sementara (Iterasi 1) */
+.storage-summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, #ffffff 0%, var(--slate-50) 100%);
+}
+
+.storage-summary-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.storage-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+  color: var(--emerald-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.storage-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.storage-desc {
+  margin: 0.15rem 0 0;
+  font-size: 0.83rem;
+  color: var(--slate-500);
+}
+
+.storage-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: var(--slate-900);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.storage-count-number {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 0 1.25rem 1.75rem;
+  font-size: 0.8rem;
+  color: var(--slate-500);
+}
+
+/* Responsif Laptop & HP */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 1.5rem 1rem 2.75rem;
+  }
+
+  .app-title {
+    font-size: 1.28rem;
+  }
+
+  .app-main {
+    padding: 0 0.9rem;
+    margin-top: -1.5rem;
+  }
+
+  .card {
+    padding: 1.15rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary {
+    width: 100%;
+    margin-left: 0;
+  }
+}
