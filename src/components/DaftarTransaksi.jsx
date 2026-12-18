@@ -2,6 +2,17 @@ import { useState } from 'react'
 
 const FILTER_TIPE_OPTIONS = ['Semua', 'Pemasukan', 'Pengeluaran']
 
+const FILTER_KATEGORI_OPTIONS = [
+  'Semua Kategori',
+  'Uang Saku',
+  'Freelance',
+  'Makan & Minum',
+  'Transportasi',
+  'Kuliah',
+  'Kebutuhan',
+  'Lainnya',
+]
+
 const formatRupiah = (amount) =>
   new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -12,18 +23,34 @@ const formatRupiah = (amount) =>
 
 function DaftarTransaksi({ transactions, onDeleteTransaksi }) {
   const [filterTipe, setFilterTipe] = useState('Semua')
+  const [filterKategori, setFilterKategori] = useState('Semua Kategori')
+  const [searchQuery, setSearchQuery] = useState('')
 
-  const filteredTransactions =
-    filterTipe === 'Semua'
-      ? transactions
-      : transactions.filter((item) => item.tipe === filterTipe)
+  const normalizedQuery = searchQuery.trim().toLowerCase()
+
+  const filteredTransactions = transactions.filter((item) => {
+    const matchTipe = filterTipe === 'Semua' || item.tipe === filterTipe
+    const matchKategori =
+      filterKategori === 'Semua Kategori' || item.kategori === filterKategori
+    const matchQuery =
+      normalizedQuery === '' ||
+      item.keterangan.toLowerCase().includes(normalizedQuery)
+
+    return matchTipe && matchKategori && matchQuery
+  })
 
   return (
     <section className="card" aria-labelledby="daftar-transaksi-heading">
       <div className="card-header">
-        <h2 id="daftar-transaksi-heading" className="card-title">
-          Daftar Transaksi
-        </h2>
+        <div>
+          <h2 id="daftar-transaksi-heading" className="card-title">
+            Daftar Transaksi
+          </h2>
+          <p className="transaksi-count">
+            Menampilkan {filteredTransactions.length} dari {transactions.length}{' '}
+            transaksi
+          </p>
+        </div>
 
         <div className="filter-pills" role="group" aria-label="Filter Tipe Transaksi">
           {FILTER_TIPE_OPTIONS.map((tipe) => (
@@ -38,6 +65,47 @@ function DaftarTransaksi({ transactions, onDeleteTransaksi }) {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="filter-toolbar">
+        <div className="search-input-wrap">
+          <svg
+            className="search-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            className="form-control search-input"
+            placeholder="Cari keterangan transaksi..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Cari keterangan transaksi"
+          />
+        </div>
+
+        <select
+          className="form-control category-filter-select"
+          value={filterKategori}
+          onChange={(e) => setFilterKategori(e.target.value)}
+          aria-label="Filter Kategori Transaksi"
+        >
+          {FILTER_KATEGORI_OPTIONS.map((kategori) => (
+            <option key={kategori} value={kategori}>
+              {kategori}
+            </option>
+          ))}
+        </select>
       </div>
 
       {filteredTransactions.length === 0 ? (
@@ -60,12 +128,12 @@ function DaftarTransaksi({ transactions, onDeleteTransaksi }) {
           <p className="empty-state-title">
             {transactions.length === 0
               ? 'Belum ada transaksi'
-              : `Belum ada transaksi ${filterTipe.toLowerCase()}`}
+              : 'Tidak ada transaksi yang cocok'}
           </p>
           <p className="empty-state-desc">
             {transactions.length === 0
               ? 'Tambahkan transaksi pertama Anda di atas'
-              : 'Coba pilih filter lain atau tambahkan transaksi baru di atas'}
+              : 'Coba ubah kata kunci pencarian, kategori, atau filter tipe'}
           </p>
         </div>
       ) : (

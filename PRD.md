@@ -7,7 +7,7 @@
 
 ## 2. Pembagian 4 Iterasi Fitur
 
-### Iterasi 1 (`main`) — Fondasi & Form Input Transaksi
+### Iterasi 1 (`main`) — Fondasi & Form Input Transaksi ✅ Terimplementasi
 - **Komponen:** `src/components/FormTransaksi.jsx`
 - **Fungsi & Spesifikasi:**
   - Form untuk menambahkan transaksi baru dengan prop `onAddTransaksi`.
@@ -23,7 +23,7 @@
   - Jika `localStorage` masih kosong/belum tersedia, inisialisasi dengan **2 data contoh awal** agar tampilan tidak kosong melompong.
   - Menampilkan ringkasan sementara jumlah transaksi tersimpan di bawah form pada Iterasi 1.
 
-### Iterasi 2 (PR 1 — `fitur/daftar-filter-transaksi`) — Daftar & Filter Tipe Transaksi
+### Iterasi 2 (PR 1 — `fitur/daftar-filter-transaksi`) — Daftar & Filter Tipe Transaksi ✅ Terimplementasi
 - **Komponen:** `src/components/DaftarTransaksi.jsx`
 - **Props:** `transactions` dan `onDeleteTransaksi`
 - **Fungsi & Spesifikasi:**
@@ -33,7 +33,7 @@
   - Menyediakan tombol **Hapus** pada setiap item transaksi yang memanggil `onDeleteTransaksi(id)`.
   - Menampilkan pesan kosong yang informatif apabila belum ada transaksi atau tidak ada transaksi yang cocok dengan filter aktif.
 
-### Iterasi 3 (PR 2 — `fitur/ringkasan-saldo`) — Kartu KPI & Rasio Arus Kas
+### Iterasi 3 (PR 2 — `fitur/ringkasan-saldo`) — Kartu KPI & Rasio Arus Kas ✅ Terimplementasi
 - **Komponen:** `src/components/RingkasanSaldo.jsx`
 - **Props:** `transactions`
 - **Fungsi & Spesifikasi:**
@@ -43,7 +43,7 @@
     3. **Sisa Saldo Akhir** (`Total Pemasukan - Total Pengeluaran`)
   - Menampilkan **progress bar rasio pengeluaran terhadap pemasukan** secara visual beserta persentase rasio yang informatif (aman menangani kasus total pemasukan bernilai `0`).
 
-### Iterasi 4 (PR 3 — `fitur/pencarian-kategori-transaksi`) — Pencarian & Filter Kategori
+### Iterasi 4 (PR 3 — `fitur/pencarian-kategori-transaksi`) — Pencarian & Filter Kategori ✅ Terimplementasi
 - **Komponen:** Pembaruan pada `src/components/DaftarTransaksi.jsx`
 - **Fungsi & Spesifikasi:**
   - Menambahkan **kotak pencarian kata kunci real-time** berdasarkan field `keterangan` (case-insensitive).
